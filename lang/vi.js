@@ -167,12 +167,12 @@
       { n: 78, t: "từng gặp tình trạng chặt chém, vì vậy tour công khai giá" }
     ],
     surveyNote: "Khảo sát trực tuyến, 50 người trả lời, từ 8 đến 11/12/2026.",
-    surveyBtn: "Mở phiếu khảo sát"
+    surveyBtn: "Xem kết quả khảo sát"
   },
 
   footer: {
     author: "Tác giả", course: "Môn học", school: "Trường", year: "Năm học", contact: "Liên hệ",
-    survey: "Khảo sát", surveyBtn: "Tham gia khảo sát",
+    survey: "Khảo sát", surveyBtn: "Kết quả khảo sát",
     academic: "Sản phẩm phục vụ mục đích học thuật.",
     mapCredit: "Bản đồ © cộng đồng OpenStreetMap"
   }

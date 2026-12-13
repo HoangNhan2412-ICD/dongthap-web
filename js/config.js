@@ -13,7 +13,7 @@ window.CONFIG = {
   // Điểm đón tour ở TP.HCM – dùng làm điểm xuất phát mặc định khi chỉ đường
   pickup: { lat: 10.7769, lng: 106.7009 },
 
-  surveyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfO2nSiYZtM7VN5EDnuBpRLkKvQ0xRSfOPXM5E3jFu58QSnQw/viewform",
+  surveyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfO2nSiYZtM7VN5EDnuBpRLkKvQ0xRSfOPXM5E3jFu58QSnQw/viewanalytics",
 
   // Clip giới thiệu: link YouTube (https://www.youtube.com/watch?v=...) hoặc file MP4 trong thư mục video/
   videoUrl: "",

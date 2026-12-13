@@ -167,12 +167,12 @@
       { n: 78, t: "ont déjà subi des prix abusifs : d'où nos prix transparents" }
     ],
     surveyNote: "Enquête en ligne, 50 répondants, du 8 au 11 décembre 2026.",
-    surveyBtn: "Ouvrir le questionnaire"
+    surveyBtn: "Voir les résultats de l’enquête"
   },
 
   footer: {
     author: "Auteur", course: "Cours", school: "Établissement", year: "Année", contact: "Contact",
-    survey: "Enquête", surveyBtn: "Répondre au questionnaire",
+    survey: "Enquête", surveyBtn: "Résultats de l’enquête",
     academic: "Réalisation à but exclusivement universitaire.",
     mapCredit: "Carte © contributeurs OpenStreetMap"
   }

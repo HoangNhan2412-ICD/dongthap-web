@@ -167,12 +167,12 @@
       { n: 78, t: "have been overcharged before – hence our transparent prices" }
     ],
     surveyNote: "Online survey, 50 respondents, 8–11 December 2026.",
-    surveyBtn: "Open the survey"
+    surveyBtn: "See the survey results"
   },
 
   footer: {
     author: "Author", course: "Course", school: "School", year: "Academic year", contact: "Contact",
-    survey: "Survey", surveyBtn: "Take the survey",
+    survey: "Survey", surveyBtn: "Survey results",
     academic: "Created for academic purposes only.",
     mapCredit: "Map © OpenStreetMap contributors"
   }
