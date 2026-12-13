@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đồng Tháp, au fil du Mékong vert</title>
+  <meta name="description" content="Circuit écotouristique 2 jours / 1 nuit à Đồng Tháp : Tràm Chim, lotus de Tháp Mười, Xẻo Quýt, village des fleurs de Sa Đéc.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600&family=Dancing+Script:wght@500;700&family=Josefin+Sans:wght@200;300;400;600&family=Playfair+Display:wght@600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="icon" type="image/png" href="images/favicon.png?v=41">
+  <link rel="stylesheet" href="css/style.css?v=41">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="ui.skip">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="logo" href="#decouvrir" aria-label="Accueil" data-i18n-aria="ui.home">
+      <img id="logo-img" src="images/logo.png?v=41" alt="" onerror="this.remove()">
+      <svg class="logo-fallback" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M32 46c-8-4-12-10-12-18 6 1 10 5 12 10 2-5 6-9 12-10 0 8-4 14-12 18z M32 38c-3-6-3-13 0-20 3 7 3 14 0 20z" fill="currentColor"/>
+        <path d="M14 50c6-3 12-3 18 0s12 3 18 0" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </a>
+    <div class="brand">
+      <p class="brand-title" data-i18n="meta.title">Đồng Tháp, au fil du Mékong vert</p>
+      <p class="brand-sub" data-i18n="meta.tagline"></p>
+    </div>
+    <div class="lang">
+      <button id="lang-btn" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="ui.langLabel">
+        <span class="lang-label" data-i18n="ui.langLabel">Langue</span>
+        <span id="lang-current" class="lang-current">🇫🇷 FR</span>
+        <span aria-hidden="true">▾</span>
+      </button>
+      <ul id="lang-list" class="lang-list" role="listbox" hidden>
+        <li role="option" data-lang="fr" tabindex="0">🇫🇷 Français</li>
+        <li role="option" data-lang="en" tabindex="0">🇬🇧 English</li>
+        <li role="option" data-lang="vi" tabindex="0">🇻🇳 Tiếng Việt</li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Menu" data-i18n-aria="ui.menu">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav-list">☰ <span data-i18n="ui.menu">Menu</span></button>
+    <ul id="nav-list" class="nav-list">
+      <li><a href="#decouvrir" data-page="decouvrir" data-i18n="nav.0"></a></li>
+      <li><a href="#carte" data-page="carte" data-i18n="nav.1"></a></li>
+      <li><a href="#catalogue" data-page="catalogue" data-i18n="nav.2"></a></li>
+      <li><a href="#engagements" data-page="engagements" data-i18n="nav.3"></a></li>
+    </ul>
+    <span class="nav-cursor" id="nav-cursor" aria-hidden="true"></span>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 1. DÉCOUVRIR -->
+    <section id="page-decouvrir" class="page" data-page="decouvrir">
+      <div class="hero bg" data-bg="images/hero.jpg">
+        <div class="hero-inner">
+          <p class="script" data-i18n="hero.script"></p>
+          <h1 class="display">ĐỒNG THÁP</h1>
+          <p class="hero-intro" data-i18n="hero.intro"></p>
+          <a class="btn" href="#catalogue" data-i18n="hero.cta"></a>
+        </div>
+        <p class="credit" data-i18n="cat.credit"></p>
+      </div>
+      <div class="wrap">
+        <div id="blocks"></div>
+        <div class="center"><a class="btn" href="#catalogue" data-i18n="hero.cta"></a></div>
+      </div>
+    </section>
+
+    <!-- 2. CARTE -->
+    <section id="page-carte" class="page" data-page="carte" hidden>
+      <div class="wrap">
+        <h2 class="h2"><span class="script" data-i18n="map.script"></span><span data-i18n="map.title"></span></h2>
+        <p class="lead" data-i18n="map.intro"></p>
+      </div>
+      <div class="map-wrap">
+        <div id="map" role="region" data-i18n-aria="map.title"></div>
+        <div class="map-tools">
+          <label class="map-toggle">
+            <input type="checkbox" id="only-tour"> <span data-i18n="map.onlyTour"></span>
+          </label>
+          <button type="button" class="map-toggle" id="tour-route-btn" data-i18n="map.tourBtn"></button>
+        </div>
+        <aside id="dir-panel" class="dir-panel" hidden aria-live="polite"></aside>
+      </div>
+      <div class="wrap">
+        <h3 class="h3" data-i18n="map.listTitle"></h3>
+        <ol class="point-list" id="point-list"></ol>
+      </div>
+    </section>
+
+    <!-- 3. CATALOGUE -->
+    <section id="page-catalogue" class="page" data-page="catalogue" hidden>
+      <div class="hero hero-sm bg" data-bg="images/catalogue.jpg">
+        <div class="hero-inner">
+          <p class="script" data-i18n="cat.script"></p>
+          <h1 class="display small" data-i18n="cat.title"></h1>
+          <p class="hero-intro" data-i18n="cat.subtitle"></p>
+        </div>
+        <p class="credit" data-i18n="cat.credit"></p>
+      </div>
+      <div class="wrap" id="cat-root"></div>
+    </section>
+
+    <!-- 4. ENGAGEMENTS -->
+    <section id="page-engagements" class="page" data-page="engagements" hidden>
+      <div class="hero hero-sm bg" data-bg="images/engagements.jpg">
+        <div class="hero-inner">
+          <p class="script" data-i18n="resp.script"></p>
+          <h1 class="display small" data-i18n="resp.title"></h1>
+          <p class="hero-intro" data-i18n="resp.intro"></p>
+        </div>
+        <p class="credit" data-i18n="cat.credit"></p>
+      </div>
+      <div class="wrap" id="resp-root"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="triangles" aria-hidden="true"></div>
+    <div class="wrap footer-grid" id="footer"></div>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/config.js?v=41"></script>
+  <script src="lang/fr.js?v=41"></script>
+  <script src="lang/en.js?v=41"></script>
+  <script src="lang/vi.js?v=41"></script>
+  <script src="data/points.js?v=41"></script>
+  <script src="js/app.js?v=41"></script>
+</body>
+</html>
